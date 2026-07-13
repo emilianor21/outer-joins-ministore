@@ -20,7 +20,7 @@ WHERE v.producto_id IS NULL;
 -- Mostrá todos los productos y sus ventas asociadas
 -- Los productos sin ventas aparecerán con NULL en las columnas de ventas
 
-SELECT p.producto_id, p.nombre, p.categoria, v.cantidad, (v.cantidad*p.precio) AS total_ventas
+SELECT p.producto_id, p.nombre, p.categoria, v.venta_id, v.fecha_venta, v.cantidad, (v.cantidad*p.precio) AS total_ventas
 FROM productos AS p
 LEFT JOIN ventas AS v
 ON p.producto_id = v.producto_id
@@ -33,7 +33,7 @@ ORDER BY p.producto_id;
 -- Los registros huérfanos aparecerán con NULL en las columnas de productos.
 -- [Tu consulta aquí]
 
-SELECT v.venta_id, v.fecha_venta, v.producto_id
+SELECT v.venta_id, v.fecha_venta, v.producto_id, p.nombre
 FROM productos AS p
 RIGHT JOIN ventas AS v
 ON p.producto_id = v.producto_id
